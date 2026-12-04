@@ -45,11 +45,17 @@
 
     <section class="trust-strip"><div class="wrap trust-inner"><span>01 <b>PILIHAN TERKURASI</b></span><i></i><span>02 <b>INFORMASI JELAS</b></span><i></i><span>03 <b>KEPUTUSAN DI TANGANMU</b></span></div></section>
 
+    <section class="product-detail-section wrap hidden" id="productDetailView" aria-live="polite">
+      <a class="detail-back" href="/">← Kembali ke semua produk</a>
+      <div id="productDetailContent"></div>
+    </section>
+
     <section class="catalog-section wrap" id="catalog">
       <div class="section-heading"><div><div class="eyebrow">THE COLLECTION</div><h2>Temukan pilihanmu<span>.</span></h2><p>Produk yang dibahas dan dikurasi oleh MASTERJIRO.</p></div><div class="catalog-count" id="catalogCount">Memuat katalog...</div></div>
       <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari produk atau kata kunci..." autocomplete="off"></label><select id="sortSelect" aria-label="Urutkan produk"><option value="featured">Pilihan MASTERJIRO</option><option value="newest">Terbaru</option><option value="price-low">Harga terendah</option><option value="price-high">Harga tertinggi</option></select></div>
       <div class="category-row" id="categoryFilters"><button class="category-chip active" data-category="all">Semua</button></div>
       <div class="product-grid" id="productGrid"><div class="loading-state"><span class="loader"></span><p>Menyiapkan pilihan untukmu...</p></div></div>
+      <div class="load-more-wrap"><button class="button button-dark hidden" id="loadMoreProducts" type="button">Muat lebih banyak</button></div>
       <div class="empty-state hidden" id="emptyState"><div class="empty-icon">⌕</div><h3>Produk belum ditemukan</h3><p>Coba kata kunci atau kategori lain.</p><button class="text-button" id="resetFilters">Reset pencarian ↗</button></div>
       <p class="affiliate-note">Beberapa tautan produk dapat berupa tautan afiliasi. MASTERJIRO dapat menerima komisi jika kamu melakukan pembelian melalui tautan tersebut, tanpa biaya tambahan bagimu.</p>
     </section>
