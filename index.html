@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b36">
+  <meta name="description" content="Pilihan produk dan solusi praktis dari MASTERJIRO. Temukan, pahami, lalu pilih dengan lebih cerdas.">
+  <title>MASTERJIRO PICKS — Think Smart. Live Better.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="MASTERJIRO PICKS beranda">
+      <span class="brand-mark">M<span>.</span></span>
+      <span class="brand-copy"><strong>MASTERJIRO</strong><small>PICKS</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Navigasi utama">
+      <a href="#catalog">Katalog</a><a href="#about">Tentang</a>
+    </nav>
+    <a class="header-cta" href="#catalog">Jelajahi pilihan <span>↗</span></a>
+  </header>
+
+  <main id="home">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> CURATED BY MASTERJIRO</div>
+        <h1>Barang boleh viral.<br><em>Pilihan harus masuk akal.</em></h1>
+        <p>Temukan produk menarik, pahami kegunaannya, lalu tentukan sendiri apakah memang layak dimiliki.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#catalog">Lihat katalog <span>↘</span></a><span class="hero-note">Think Smart. Live Better.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi produk pilihan">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-label label-top">JIRO'S SELECTION <b>✳</b></div>
+        <div class="art-card art-card-back"><span>01 / SMART LIVING</span><div class="mini-shape shape-one"></div></div>
+        <div class="art-card art-card-front"><div class="product-abstract"><div class="abstract-ring"></div><div class="abstract-core"></div><div class="abstract-base"></div></div><span>BETTER EVERYDAY</span></div>
+        <div class="art-stamp">PICKED<br>WITH<br>REASON</div>
+        <div class="art-label label-bottom">LESS HYPE. MORE VALUE.</div>
+      </div>
+    </section>
+
+    <section class="trust-strip"><div class="wrap trust-inner"><span>01 <b>PILIHAN TERKURASI</b></span><i></i><span>02 <b>INFORMASI JELAS</b></span><i></i><span>03 <b>KEPUTUSAN DI TANGANMU</b></span></div></section>
+
+    <section class="catalog-section wrap" id="catalog">
+      <div class="section-heading"><div><div class="eyebrow">THE COLLECTION</div><h2>Temukan pilihanmu<span>.</span></h2><p>Produk yang dibahas dan dikurasi oleh MASTERJIRO.</p></div><div class="catalog-count" id="catalogCount">Memuat katalog...</div></div>
+      <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari produk atau kata kunci..." autocomplete="off"></label><select id="sortSelect" aria-label="Urutkan produk"><option value="featured">Pilihan MASTERJIRO</option><option value="newest">Terbaru</option><option value="price-low">Harga terendah</option><option value="price-high">Harga tertinggi</option></select></div>
+      <div class="category-row" id="categoryFilters"><button class="category-chip active" data-category="all">Semua</button></div>
+      <div class="product-grid" id="productGrid"><div class="loading-state"><span class="loader"></span><p>Menyiapkan pilihan untukmu...</p></div></div>
+      <div class="empty-state hidden" id="emptyState"><div class="empty-icon">⌕</div><h3>Produk belum ditemukan</h3><p>Coba kata kunci atau kategori lain.</p><button class="text-button" id="resetFilters">Reset pencarian ↗</button></div>
+      <p class="affiliate-note">Beberapa tautan produk dapat berupa tautan afiliasi. MASTERJIRO dapat menerima komisi jika kamu melakukan pembelian melalui tautan tersebut, tanpa biaya tambahan bagimu.</p>
+    </section>
+
+    <section class="about-section" id="about"><div class="wrap about-inner"><div class="about-symbol">M<span>.</span></div><div><div class="eyebrow">A NOTE FROM MASTERJIRO</div><h2>Bukan asal merekomendasikan.</h2><p>Kami percaya keputusan yang baik dimulai dari rasa ingin tahu. Karena itu, setiap pilihan perlu punya alasan, bukan sekadar ikut tren.</p><a href="#catalog" class="about-link">Jelajahi pilihan <span>↗</span></a></div></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark">M<span>.</span></span><span class="brand-copy"><strong>MASTERJIRO</strong><small>PICKS</small></span></a><div class="footer-tagline">THINK SMART. LIVE BETTER.</div><small>© <span id="year"></span> MASTERJIRO. All rights reserved.</small></div></footer>
+
+  <button class="admin-fab" id="adminOpen" aria-label="Buka panel admin" title="Admin">⚙</button>
+  <div class="modal-backdrop hidden" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <section class="admin-panel">
+      <div class="admin-top"><div><div class="eyebrow">MASTERJIRO CONTROL</div><h2 id="adminTitle">Dashboard admin</h2></div><button class="icon-button" id="adminClose" aria-label="Tutup">×</button></div>
+      <div id="adminLogin" class="login-box"><p>Masuk untuk mengelola katalog produk.</p><form id="loginForm"><label>Email<input type="email" id="loginEmail" required autocomplete="username" placeholder="admin@email.com"></label><label>Password<input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Password"></label><button class="button button-dark full" type="submit">Masuk ke dashboard ↗</button><div class="form-message" id="loginMessage"></div></form></div>
+      <div id="adminDashboard" class="hidden">
+        <div class="admin-stats"><div><small>Produk aktif</small><strong id="statProducts">0</strong></div><div><small>Total klik</small><strong id="statClicks">0</strong></div></div>
+        <div class="admin-actions"><h3>Kelola produk</h3><button class="button button-dark" id="addProduct">+ Tambah produk</button></div>
+        <div class="admin-product-list" id="adminProductList"></div>
+        <button class="text-button logout-button" id="logoutButton">Keluar dari akun ↗</button>
+      </div>
+      <form id="productForm" class="product-form hidden">
+        <div class="form-heading"><button type="button" class="text-button" id="backToList">← Kembali</button><h3 id="productFormTitle">Tambah produk</h3></div>
+        <input type="hidden" id="productId">
+        <div class="form-grid">
+          <label class="wide">Nama produk *<input id="productName" required maxlength="120" placeholder="Contoh: Lampu Sensor Otomatis"></label>
+          <label>Slug<input id="productSlug" maxlength="140" placeholder="lampu-sensor-otomatis"></label>
+          <label>Kategori *<input id="productCategory" required maxlength="60" placeholder="Smart Living"></label>
+          <label>Harga (angka)<input id="productPrice" type="number" min="0" step="1" placeholder="85000"></label>
+          <label>Marketplace<select id="productMarketplace"><option>Shopee</option><option>TikTok Shop</option><option>Tokopedia</option><option>Lazada</option><option>Blibli</option><option>Lainnya</option></select></label>
+          <label class="wide">URL gambar<input id="productImage" type="url" placeholder="https://..."></label>
+          <label class="wide">Link produk *<input id="productUrl" type="url" required placeholder="https://..." ></label>
+          <label class="wide">Link video pembahasan<input id="productVideo" type="url" placeholder="https://... (opsional)"></label>
+          <label class="wide">Deskripsi<textarea id="productDescription" rows="3" maxlength="1000" placeholder="Jelaskan fungsi, alasan dipilih, serta catatan penting..."></textarea></label>
+        </div>
+        <div class="toggle-row"><label><input type="checkbox" id="productFeatured"> Produk unggulan</label><label><input type="checkbox" id="productActive" checked> Tampilkan di katalog</label></div>
+        <div class="form-message" id="productMessage"></div>
+        <button class="button button-dark full" type="submit" id="saveProduct">Simpan produk</button>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
